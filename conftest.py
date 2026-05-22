@@ -46,15 +46,15 @@ def pytest_collection_modifyitems(config, items):
 # def pytest_sessionstart(session):
 #     global _start_time
 #     _start_time = time.time()
-#     print(f"\n⏱️  开始测试：{datetime.now().strftime('%H:%M:%S')}")
+#     print(f"\n  开始测试：{datetime.now().strftime('%H:%M:%S')}")
 
 # def pytest_sessionfinish(session, exitstatus):
 #     duration = time.time() - _start_time
-#     print(f"\n✅ 测试完成！总耗时: {duration:.2f} 秒")
+#     print(f"\n 测试完成！总耗时: {duration:.2f} 秒")
 #     if session.testscollected > 0:
-#         print(f"📊 平均每测试用例: {duration / session.testscollected:.2f}s")
+#         print(f" 平均每测试用例: {duration / session.testscollected:.2f}s")
 #     else:
-#         print("📊 没有执行任何测试用例")
+#         print(" 没有执行任何测试用例")
 
 
 def pytest_configure(config):
@@ -66,14 +66,14 @@ def pytest_configure(config):
     missing_vars = [var for var in required_vars if not os.getenv(var)]
 
     if missing_vars:
-        pytest.exit(f"❌ 缺少必要环境变量: {', '.join(missing_vars)}", 1)
+        pytest.exit(f" 缺少必要环境变量: {', '.join(missing_vars)}", 1)
 
-    print("✅ 所有环境变量已就绪")
+    print(" 所有环境变量已就绪")
 
 
 def pytest_sessionstart(session):
     """在测试会话开始时执行（所有测试运行前）"""
-    print(f"\n🚀 [pytest_sessionstart] 开始执行 {session.config.option.keyword or '全部'} 测试")
+    print(f"\n [pytest_sessionstart] 开始执行 {session.config.option.keyword or '全部'} 测试")
 
 
 # 自定义测试报告
@@ -95,7 +95,7 @@ def pytest_runtest_logreport(report):
 def pytest_sessionfinish(session, exitstatus):
     """测试会话结束时执行（所有测试完成后）"""
     print("\n" + "=" * 60)
-    print("📊 自定义测试报告摘要")
+    print(" 自定义测试报告摘要")
     print("=" * 60)
 
     passed = len([r for r in _test_results if r["outcome"] == "passed"])
@@ -107,10 +107,10 @@ def pytest_sessionfinish(session, exitstatus):
     print(f"执行时间: {sum(float(r['duration'][:-1]) for r in _test_results):.2f}s")
 
     if failed > 0:
-        print("\n🔥 失败用例详情:")
+        print("\n 失败用例详情:")
         for r in _test_results:
             if r["outcome"] == "failed":
-                print(f"  ❌ {r['nodeid']} ({r['duration']})")
+                print(f"   {r['nodeid']} ({r['duration']})")
                 if r["message"]:
                     # 提取关键错误行
                     error_lines = r['message'].split('\n')
